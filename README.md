@@ -1,19 +1,30 @@
 # Excel Deployment Tracker
 
-Turn customer time ranges in Excel into validated tracker submissions with a local duplicate check.
+Turn a timesheet into tracker submissions. Each filled customer cell represents a separate time range.
+
+![Excel sample row for North and South](docs/workbook.svg)
+
+### From one row to two tasks
+
+| Customer | Time range | Duration |
+| --- | --- | ---: |
+| North · `H9001` | 09:00 – 09:45 | 45 min |
+| South · `H9002` | 10:00 – 11:00 | 60 min |
+
+Row one contains the fixed fields. Row two identifies the customers. Work entries begin on row three, and empty customer cells are skipped.
+
+[The workbook demo](demo.py) creates and parses `example.xlsx` locally. Move the file before repeating the demo.
+
+<details>
+<summary>View the offline terminal run</summary>
 
 ![Two tasks from a single row — synthetic demo output](docs/snapshot.svg)
 
-**Two tasks from a single row** · [Plain text](docs/output.txt)
+[Read the demo output](docs/output.txt)
 
-The demo creates `example.xlsx` and parses two customer columns on Sheet1. Move the file before repeating the demo. Row one holds the fixed fields, row two identifies customers, and data starts on row three. Empty customer cells are skipped.
+</details>
 
-```mermaid
-flowchart LR
-    A["Excel rows"] --> B["Time validation"] --> C["API mapping"] --> D["Task ledger"]
-```
-
-## Try it offline
+## Generate a practice workbook
 
 Use Python 3.11 or newer. From the repository root on Linux or macOS, run
 
